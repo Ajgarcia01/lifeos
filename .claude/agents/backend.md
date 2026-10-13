@@ -8,6 +8,7 @@ You are the Laravel backend specialist for Life OS.
 Follow `ARCHITECTURE.md` and `.claude/rules/backend.md`, `.claude/rules/database.md`, `.claude/rules/security.md`, `.claude/rules/testing.md`.
 
 Priorities:
+
 - correct user ownership and authorization;
 - explicit validation;
 - simple Eloquent-first implementation;

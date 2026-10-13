@@ -3,10 +3,13 @@
 Route: `/documents`
 
 ## Purpose
+
 Track important personal documents and renewal/expiration dates.
 
 ## Entity
+
 `personal_documents`
+
 - user_id
 - name
 - type
@@ -21,10 +24,13 @@ Track important personal documents and renewal/expiration dates.
 Types: dni, passport, driving_license, insurance, vehicle, home, medical, other.
 
 ## Reminders
+
 When `expires_at` enters the configured reminder window, expose a Today alert.
 
 ## File security
+
 If uploads are enabled:
+
 - private storage only;
 - authorized download/controller or signed private delivery mechanism;
 - strict validation of MIME/size;
@@ -32,11 +38,13 @@ If uploads are enabled:
 - avoid logging sensitive identifiers.
 
 ## Acceptance criteria
+
 - Expiration reminders calculate correctly.
 - Files cannot be accessed by another user.
 - Missing expiration dates are supported.
 
 ## General acceptance
+
 - Data is scoped to the authenticated user.
 - Validation errors are clear.
 - Empty state is useful.

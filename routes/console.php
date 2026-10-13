@@ -1,8 +1,19 @@
 <?php
 
-use Illuminate\Foundation\Inspiring;
-use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Schedule;
 
-Artisan::command('inspire', function () {
-    $this->comment(Inspiring::quote());
-})->purpose('Display an inspiring quote');
+/*
+|--------------------------------------------------------------------------
+| Scheduled work
+|--------------------------------------------------------------------------
+|
+| Run `php artisan schedule:work` locally, or a cron entry calling
+| `php artisan schedule:run` every minute in production. Sync jobs are
+| queued, so a queue worker must also be running.
+|
+*/
+
+Schedule::command('google:calendar-sync')
+    ->hourly()
+    ->withoutOverlapping()
+    ->onOneServer();

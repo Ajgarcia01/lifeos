@@ -1,6 +1,7 @@
 # Life OS — Product Specification
 
 ## Product vision
+
 Life OS is a private application for organizing personal life in one place and answering three basic questions:
 
 - What do I have today?
@@ -10,6 +11,7 @@ Life OS is a private application for organizing personal life in one place and a
 It should feel closer to a modern personal productivity application than to an ERP dashboard.
 
 ## Core principles
+
 1. Personal first: everything is designed around everyday life.
 2. Useful without AI: no core flow depends on an AI provider.
 3. Calm UI: avoid dense tables, KPI-heavy dashboards and corporate styling.
@@ -18,6 +20,7 @@ It should feel closer to a modern personal productivity application than to an E
 6. Multi-user ready: V1 may be used by one person, but records are owned by users.
 
 ## Explicitly out of scope for V1
+
 - Work/client/project management
 - CRM / ERP
 - Personal finance, accounting, banking or investments
@@ -30,6 +33,7 @@ It should feel closer to a modern personal productivity application than to an E
 - Microservices / Kubernetes
 
 ## V1 modules
+
 1. Today
 2. Personal Calendar
 3. Tasks
@@ -45,7 +49,9 @@ It should feel closer to a modern personal productivity application than to an E
 Detailed behavior lives in `docs/modules/`.
 
 ## UX direction
+
 The application should be:
+
 - modern, clean and spacious;
 - responsive and pleasant on mobile;
 - card-based where appropriate;
@@ -55,6 +61,7 @@ The application should be:
 Conceptual references: Notion, Linear, Apple Health, Things and Arc. Do not copy any product literally.
 
 ### Suggested primary navigation
+
 - Today
 - Calendar
 - Health
@@ -67,6 +74,7 @@ Conceptual references: Notion, Linear, Apple Health, Things and Arc. Do not copy
 Mobile may use bottom navigation for the highest-frequency sections.
 
 ## Cross-module behavior
+
 Today aggregates useful information from multiple domains without duplicating ownership of that data.
 
 Tasks may optionally be related to another entity such as a trip, document, person or goal.
@@ -76,7 +84,9 @@ Upcoming dates such as birthdays, trips and document expirations may produce Tod
 Google Calendar events are read-only in V1 and should be distinguishable from local events.
 
 ## V1 success criteria
+
 A user can:
+
 - sign in;
 - understand their day from `/today`;
 - create/manage personal events and tasks;

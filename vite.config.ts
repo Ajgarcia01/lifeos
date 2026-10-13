@@ -4,7 +4,12 @@ import tailwindcss from '@tailwindcss/vite';
 import vue from '@vitejs/plugin-vue';
 import laravel from 'laravel-vite-plugin';
 import { bunny } from 'laravel-vite-plugin/fonts';
+import { loadEnv } from 'vite';
 import { defineConfig, lazyPlugins } from 'vite-plus';
+
+// Optional: point to a specific PHP binary (PHP_BINARY in .env) when the
+// default `php` on PATH is an older version.
+const php = loadEnv('', process.cwd(), '').PHP_BINARY || 'php';
 
 export default defineConfig({
     plugins: lazyPlugins(() => [
@@ -29,6 +34,7 @@ export default defineConfig({
         }),
         wayfinder({
             formVariants: true,
+            command: `${php} artisan wayfinder:generate`,
         }),
     ]),
     server: {

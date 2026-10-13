@@ -1,6 +1,7 @@
 # Life OS — Claude Code Operating Instructions
 
 ## Mission
+
 Build Life OS: a personal web application that centralizes the user's personal life, calendar, health/sport, travel, people, documents, tasks, habits and memories.
 
 Life OS is not an ERP, CRM, finance system or work-management tool. The interface must feel personal, calm and lightweight.
@@ -8,6 +9,7 @@ Life OS is not an ERP, CRM, finance system or work-management tool. The interfac
 The application must remain fully useful without AI. AI is an optional enhancement layer only.
 
 ## Source of truth
+
 Before implementing anything, consult the relevant documents:
 
 1. `PRODUCT.md` — product boundaries and principles.
@@ -22,6 +24,7 @@ When documents conflict, use this priority:
 Do not silently change product scope or architecture. Record significant architectural decisions in `docs/decisions/architecture.md`.
 
 ## Autonomous mode
+
 The intended workflow is autonomous development of the complete V1.
 
 When asked to build the project or continue the roadmap:
@@ -41,6 +44,7 @@ When asked to build the project or continue the roadmap:
 Do not ask for confirmation between phases unless genuinely blocked by missing credentials, unavailable external services, destructive production operations, or an unresolved product contradiction.
 
 ## Engineering principles
+
 - Prefer simple Laravel conventions over custom abstractions.
 - Controllers handle HTTP concerns, not business workflows.
 - Use Form Requests for validation and Policies for authorization.
@@ -56,12 +60,15 @@ Do not ask for confirmation between phases unless genuinely blocked by missing c
 - Every personal record must be scoped to its owner when applicable.
 
 ## Safety
+
 Never perform destructive operations against unknown or production databases.
 Never expose secrets, OAuth tokens, refresh tokens or private documents to the frontend or logs.
 Never run `migrate:fresh`, destructive SQL, force-pushes or destructive Git commands unless the current task explicitly requires it and the environment is confirmed safe.
 
 ## Definition of Done
+
 A feature/phase is complete only when:
+
 - acceptance criteria are met;
 - authorization and validation are present;
 - tests for important behavior exist and pass;
@@ -72,6 +79,7 @@ A feature/phase is complete only when:
 - relevant documentation is updated.
 
 ## Default quality commands
+
 Use the actual project scripts if they differ, but the intended checks are:
 
 ```bash
@@ -84,7 +92,9 @@ npm run build
 If Laravel Boost is installed, use it to inspect project state and version-specific Laravel documentation rather than guessing framework behavior.
 
 ## Communication
+
 During autonomous execution, keep summaries concise. Report blockers immediately. At completion, provide:
+
 - phases completed;
 - tests/checks run;
 - external setup still required;

@@ -3,7 +3,9 @@
 Route: `/trips`
 
 ## Trip
+
 Suggested fields:
+
 - user_id
 - name
 - destination
@@ -15,7 +17,9 @@ Suggested fields:
 - timestamps
 
 ## Trip item
+
 Suggested fields:
+
 - trip_id
 - type
 - title
@@ -31,17 +35,21 @@ Suggested fields:
 Types: flight, train, bus, hotel, restaurant, activity, ticket, transport, other.
 
 ## UX
+
 Each trip has a detail screen grouping relevant items (transport, accommodation, reservations/activities) and related pending tasks.
 
 ## Today integration
+
 Upcoming/active trips may surface in Today. Avoid noisy alerts far in advance unless useful.
 
 ## Acceptance criteria
+
 - Trip date validation is coherent.
 - Trip items remain scoped through the parent trip/user.
 - Detail view remains useful even with a small number of items.
 
 ## General acceptance
+
 - Data is scoped to the authenticated user.
 - Validation errors are clear.
 - Empty state is useful.

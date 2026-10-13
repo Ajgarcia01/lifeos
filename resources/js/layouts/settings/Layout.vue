@@ -4,8 +4,11 @@ import Heading from '@/components/Heading.vue';
 import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
 import { useCurrentUrl } from '@/composables/useCurrentUrl';
+import { useI18n } from '@/composables/useI18n';
 import { toUrl } from '@/lib/utils';
 import { edit as editAppearance } from '@/routes/appearance';
+import { edit as editIntegrations } from '@/routes/integrations';
+import { edit as editPreferences } from '@/routes/preferences';
 import { edit as editProfile } from '@/routes/profile';
 import { edit as editSecurity } from '@/routes/security';
 import type { NavItem } from '@/types';
@@ -14,6 +17,14 @@ const sidebarNavItems: NavItem[] = [
     {
         title: 'Profile',
         href: editProfile(),
+    },
+    {
+        title: 'Preferences',
+        href: editPreferences(),
+    },
+    {
+        title: 'Integrations',
+        href: editIntegrations(),
     },
     {
         title: 'Security',
@@ -26,13 +37,14 @@ const sidebarNavItems: NavItem[] = [
 ];
 
 const { isCurrentOrParentUrl } = useCurrentUrl();
+const { t } = useI18n();
 </script>
 
 <template>
-    <div class="px-4 py-6">
+    <div class="mx-auto w-full max-w-5xl px-4 pt-6 pb-28 md:px-8 md:pt-8">
         <Heading
-            title="Settings"
-            description="Manage your profile and account settings"
+            :title="t('Settings')"
+            :description="t('Manage your profile, preferences and connections')"
         />
 
         <div class="flex flex-col lg:flex-row lg:space-x-12">
@@ -53,7 +65,7 @@ const { isCurrentOrParentUrl } = useCurrentUrl();
                     >
                         <Link :href="item.href">
                             <component :is="item.icon" class="h-4 w-4" />
-                            {{ item.title }}
+                            {{ t(item.title) }}
                         </Link>
                     </Button>
                 </nav>

@@ -3,7 +3,9 @@
 Tasks are a cross-cutting capability rather than a heavy standalone project-management module.
 
 ## Entity
+
 `personal_tasks`
+
 - id
 - user_id
 - title
@@ -18,6 +20,7 @@ Tasks are a cross-cutting capability rather than a heavy standalone project-mana
 Suggested categories: personal, social, family, health, sport, travel, home, documents, leisure, other.
 
 ## Behavior
+
 - create/edit/delete;
 - mark complete/reopen;
 - show relevant pending items in Today;
@@ -25,11 +28,13 @@ Suggested categories: personal, social, family, health, sport, travel, home, doc
 - do not evolve into Jira/Trello/project management.
 
 ## Acceptance criteria
+
 - Completion can be performed from Today.
 - Due/overdue behavior respects timezone.
 - Relation is optional and authorization-safe.
 
 ## General acceptance
+
 - Data is scoped to the authenticated user.
 - Validation errors are clear.
 - Empty state is useful.

@@ -2,7 +2,10 @@
 
 namespace App\Providers;
 
+use App\Models\User;
+use App\Support\TaskRelations;
 use Carbon\CarbonImmutable;
+use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\ServiceProvider;
@@ -32,6 +35,12 @@ class AppServiceProvider extends ServiceProvider
     protected function configureDefaults(): void
     {
         Date::use(CarbonImmutable::class);
+
+        // Stable aliases for polymorphic relations (task links).
+        Relation::enforceMorphMap([
+            'user' => User::class,
+            ...TaskRelations::TYPES,
+        ]);
 
         DB::prohibitDestructiveCommands(
             app()->isProduction(),

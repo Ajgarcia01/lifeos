@@ -3,16 +3,20 @@
 Route: `/memory`
 
 ## Purpose
+
 Store small pieces of information the user wants to remember later.
 
 Examples:
+
 - a restaurant dish/spice preference;
 - clothing sizing notes;
 - hotel impressions;
 - useful personal observations.
 
 ## Entities
+
 `memories`
+
 - user_id
 - title nullable
 - content
@@ -22,12 +26,15 @@ Examples:
 - timestamps
 
 `tags`
+
 - id, user_id (preferred for private tag namespaces), name, slug, timestamps
 
 `memory_tag`
+
 - memory_id, tag_id
 
 ## Behavior
+
 - create/edit/delete;
 - search basic text;
 - filter by tags;
@@ -35,11 +42,13 @@ Examples:
 - no AI dependency in V1.
 
 ## Acceptance criteria
+
 - Search returns only current user's memories.
 - Tag uniqueness is scoped appropriately to the user.
 - Memory remains lightweight, not a full knowledge-management suite.
 
 ## General acceptance
+
 - Data is scoped to the authenticated user.
 - Validation errors are clear.
 - Empty state is useful.

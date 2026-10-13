@@ -7,11 +7,19 @@ export type User = {
     two_factor_enabled?: boolean;
     created_at: string;
     updated_at: string;
-    [key: string]: unknown;
+};
+
+export type Preferences = {
+    timezone: string;
+    locale: 'en' | 'es';
+    date_format: 'd/m/Y' | 'm/d/Y' | 'Y-m-d';
+    week_starts_on: number;
+    units: 'metric' | 'imperial';
 };
 
 export type Auth = {
     user: User;
+    preferences: Preferences;
 };
 
 export type TwoFactorConfigContent = {
