@@ -67,7 +67,7 @@ function submit() {
         :delete-description="t('Linked tasks are kept. This cannot be undone.')"
         @submit="submit"
     >
-        <div class="grid grid-cols-2 gap-3">
+        <div class="grid gap-3">
             <FormField
                 :label="t('Name')"
                 for="person-name"
@@ -95,14 +95,14 @@ function submit() {
             </FormField>
         </div>
 
-        <fieldset class="grid gap-2">
+        <fieldset class="grid min-w-0 gap-2">
             <legend class="mb-2 text-sm font-medium">
                 {{ t('Birthday') }}
                 <span class="ml-1 text-xs font-normal text-muted-foreground">
                     {{ t('Optional · the year can stay empty') }}
                 </span>
             </legend>
-            <div class="grid grid-cols-[1fr_5rem_6rem] gap-2">
+            <div class="grid gap-2">
                 <NativeSelect
                     v-model="form.birthday_month"
                     :options="monthOptions"
@@ -138,7 +138,7 @@ function submit() {
             </p>
         </fieldset>
 
-        <div class="grid grid-cols-2 gap-3">
+        <div class="grid gap-3">
             <FormField
                 :label="t('Phone')"
                 for="person-phone"

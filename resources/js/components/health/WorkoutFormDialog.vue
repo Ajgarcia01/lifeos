@@ -125,7 +125,7 @@ function submit() {
             />
         </FormField>
 
-        <div class="grid grid-cols-2 gap-3">
+        <div class="grid gap-3">
             <FormField
                 v-if="showsDistance"
                 :label="`${t('Distance')} (${distanceUnit})`"
@@ -159,7 +159,7 @@ function submit() {
             </FormField>
         </div>
 
-        <div class="grid grid-cols-2 gap-3">
+        <div class="grid gap-3">
             <FormField
                 :label="t('Effort (1–10)')"
                 for="workout-rpe"

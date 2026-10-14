@@ -209,7 +209,10 @@ function confirmDelete() {
                     </DialogTitle>
                 </DialogHeader>
 
-                <form class="grid gap-4" @submit.prevent="submit">
+                <form
+                    class="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-4"
+                    @submit.prevent="submit"
+                >
                     <FormField
                         :label="t('Title')"
                         for="event-title"
@@ -287,7 +290,7 @@ function confirmDelete() {
                         </FormField>
                     </div>
 
-                    <div class="grid grid-cols-2 gap-3">
+                    <div class="grid gap-3">
                         <FormField
                             :label="t('Category')"
                             for="event-category"

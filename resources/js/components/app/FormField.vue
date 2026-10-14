@@ -15,7 +15,7 @@ const { t } = useI18n();
 </script>
 
 <template>
-    <div class="grid gap-2">
+    <div class="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-2">
         <Label :for="$props.for" class="justify-between">
             <span>{{ label }}</span>
             <span

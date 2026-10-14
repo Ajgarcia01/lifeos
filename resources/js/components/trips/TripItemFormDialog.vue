@@ -69,7 +69,7 @@ function submit() {
         :delete-title="t('Delete this item?')"
         @submit="submit"
     >
-        <div class="grid grid-cols-2 gap-3">
+        <div class="grid gap-3">
             <FormField
                 :label="t('Type')"
                 for="item-type"

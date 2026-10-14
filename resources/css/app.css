@@ -192,6 +192,25 @@
         }
     }
 
+    /*
+     * iOS gives date/time fields an intrinsic minimum width that ignores
+     * width: 100%, which pushed dialogs wider than the screen.
+     */
+    input[type='date'],
+    input[type='time'],
+    input[type='datetime-local'] {
+        -webkit-appearance: none;
+        appearance: none;
+        display: block;
+        min-width: 0;
+        max-width: 100%;
+        text-align: left;
+    }
+
+    input::-webkit-date-and-time-value {
+        text-align: left;
+    }
+
     /* No text selection or callouts on navigation chrome. */
     nav,
     button,

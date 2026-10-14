@@ -62,7 +62,10 @@ function confirmDelete() {
                 </DialogDescription>
             </DialogHeader>
 
-            <form class="grid gap-4" @submit.prevent="emit('submit')">
+            <form
+                class="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-4"
+                @submit.prevent="emit('submit')"
+            >
                 <slot />
 
                 <FormDialogActions
