@@ -110,7 +110,7 @@ function submit() {
             />
         </FormField>
 
-        <div class="grid grid-cols-2 gap-3">
+        <div class="grid gap-3">
             <FormField
                 :label="t('Starts')"
                 for="item-start-date"
@@ -139,7 +139,7 @@ function submit() {
             </FormField>
         </div>
 
-        <div class="grid grid-cols-2 gap-3">
+        <div class="grid gap-3">
             <FormField
                 :label="t('Ends')"
                 for="item-end-date"

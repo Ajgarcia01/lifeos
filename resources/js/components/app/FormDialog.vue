@@ -1,18 +1,15 @@
 <script setup lang="ts">
 import { router } from '@inertiajs/vue3';
-import { Trash2 } from '@lucide/vue';
 import { ref } from 'vue';
 import ConfirmDialog from '@/components/app/ConfirmDialog.vue';
-import { Button } from '@/components/ui/button';
+import FormDialogActions from '@/components/app/FormDialogActions.vue';
 import {
     Dialog,
     DialogContent,
     DialogDescription,
-    DialogFooter,
     DialogHeader,
     DialogTitle,
 } from '@/components/ui/dialog';
-import { Spinner } from '@/components/ui/spinner';
 import { useI18n } from '@/composables/useI18n';
 
 /**
@@ -68,32 +65,13 @@ function confirmDelete() {
             <form class="grid gap-4" @submit.prevent="emit('submit')">
                 <slot />
 
-                <DialogFooter class="mt-2 gap-2 sm:justify-between">
-                    <Button
-                        v-if="deleteUrl"
-                        type="button"
-                        variant="ghost"
-                        class="text-destructive hover:text-destructive"
-                        @click="confirmingDelete = true"
-                    >
-                        <Trash2 />
-                        {{ t('Delete') }}
-                    </Button>
-                    <span v-else />
-                    <div class="flex gap-2">
-                        <Button
-                            type="button"
-                            variant="secondary"
-                            @click="open = false"
-                        >
-                            {{ t('Cancel') }}
-                        </Button>
-                        <Button type="submit" :disabled="processing">
-                            <Spinner v-if="processing" />
-                            {{ submitLabel ?? t('Save') }}
-                        </Button>
-                    </div>
-                </DialogFooter>
+                <FormDialogActions
+                    :submit-label="submitLabel ?? t('Save')"
+                    :processing="processing"
+                    :can-delete="!!deleteUrl"
+                    @cancel="open = false"
+                    @delete="confirmingDelete = true"
+                />
             </form>
         </DialogContent>
     </Dialog>

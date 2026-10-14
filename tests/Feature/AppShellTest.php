@@ -32,3 +32,11 @@ test('users are sent to today after logging in', function () {
         'password' => 'password',
     ])->assertRedirect(route('today'));
 });
+
+test('pages do not send preload link headers that overflow proxy buffers', function () {
+    // A large Link header pushed responses past nginx's FastCGI header buffer (502).
+    $this->actingAs(User::factory()->create())
+        ->get(route('today'))
+        ->assertOk()
+        ->assertHeaderMissing('Link');
+});

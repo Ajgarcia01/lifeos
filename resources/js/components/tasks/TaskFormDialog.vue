@@ -1,20 +1,17 @@
 <script setup lang="ts">
 import { router, useForm } from '@inertiajs/vue3';
-import { Trash2 } from '@lucide/vue';
 import { computed, ref, watch } from 'vue';
 import ConfirmDialog from '@/components/app/ConfirmDialog.vue';
+import FormDialogActions from '@/components/app/FormDialogActions.vue';
 import FormField from '@/components/app/FormField.vue';
 import NativeSelect from '@/components/app/NativeSelect.vue';
-import { Button } from '@/components/ui/button';
 import {
     Dialog,
     DialogContent,
-    DialogFooter,
     DialogHeader,
     DialogTitle,
 } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
-import { Spinner } from '@/components/ui/spinner';
 import { Textarea } from '@/components/ui/textarea';
 import { useI18n } from '@/composables/useI18n';
 import { categoryStyle, priorityLabels } from '@/lib/categories';
@@ -185,7 +182,7 @@ function confirmDelete() {
                     />
                 </FormField>
 
-                <div class="grid grid-cols-2 gap-3">
+                <div class="grid gap-3">
                     <FormField
                         :label="t('Due date')"
                         for="task-due-date"
@@ -283,32 +280,13 @@ function confirmDelete() {
                     />
                 </FormField>
 
-                <DialogFooter class="mt-2 gap-2 sm:justify-between">
-                    <Button
-                        v-if="isEditing"
-                        type="button"
-                        variant="ghost"
-                        class="text-destructive hover:text-destructive"
-                        @click="confirmingDelete = true"
-                    >
-                        <Trash2 />
-                        {{ t('Delete') }}
-                    </Button>
-                    <span v-else />
-                    <div class="flex gap-2">
-                        <Button
-                            type="button"
-                            variant="secondary"
-                            @click="open = false"
-                        >
-                            {{ t('Cancel') }}
-                        </Button>
-                        <Button type="submit" :disabled="form.processing">
-                            <Spinner v-if="form.processing" />
-                            {{ isEditing ? t('Save') : t('Add task') }}
-                        </Button>
-                    </div>
-                </DialogFooter>
+                <FormDialogActions
+                    :submit-label="isEditing ? t('Save') : t('Add task')"
+                    :processing="form.processing"
+                    :can-delete="isEditing"
+                    @cancel="open = false"
+                    @delete="confirmingDelete = true"
+                />
             </form>
         </DialogContent>
     </Dialog>

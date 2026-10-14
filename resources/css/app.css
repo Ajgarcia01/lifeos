@@ -169,4 +169,35 @@
     body {
         @apply bg-background text-foreground;
     }
+
+    /* Behave like an installed app rather than a web page. */
+    html {
+        touch-action: manipulation;
+        -webkit-text-size-adjust: 100%;
+        text-size-adjust: 100%;
+        -webkit-tap-highlight-color: transparent;
+        overscroll-behavior: none;
+    }
+
+    body {
+        overscroll-behavior: none;
+    }
+
+    /* iOS zooms into fields with text smaller than 16px; keep them at 16px on phones. */
+    @media (max-width: 767px) {
+        input,
+        select,
+        textarea {
+            font-size: 16px !important;
+        }
+    }
+
+    /* No text selection or callouts on navigation chrome. */
+    nav,
+    button,
+    [role='button'] {
+        -webkit-user-select: none;
+        user-select: none;
+        -webkit-touch-callout: none;
+    }
 }

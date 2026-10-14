@@ -74,7 +74,7 @@ function submit() {
             />
         </FormField>
 
-        <div class="grid grid-cols-2 gap-3">
+        <div class="grid gap-3">
             <FormField
                 :label="t('Type')"
                 for="goal-type"

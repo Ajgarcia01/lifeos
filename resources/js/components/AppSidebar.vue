@@ -11,13 +11,17 @@ import {
     SidebarMenu,
     SidebarMenuButton,
     SidebarMenuItem,
+    useSidebar,
 } from '@/components/ui/sidebar';
 import { primaryNavigation, secondaryNavigation } from '@/lib/navigation';
 import { today } from '@/routes';
+
+// Phones use the full-screen MobileMenu instead of the slide-out sheet.
+const { isMobile } = useSidebar();
 </script>
 
 <template>
-    <Sidebar collapsible="icon" variant="inset">
+    <Sidebar v-if="!isMobile" collapsible="icon" variant="inset">
         <SidebarHeader>
             <SidebarMenu>
                 <SidebarMenuItem>

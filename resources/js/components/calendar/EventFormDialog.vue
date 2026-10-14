@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import { router, useForm } from '@inertiajs/vue3';
-import { CalendarDays, ExternalLink, MapPin, Trash2 } from '@lucide/vue';
+import { CalendarDays, ExternalLink, MapPin } from '@lucide/vue';
 import { computed, ref, watch } from 'vue';
 import ConfirmDialog from '@/components/app/ConfirmDialog.vue';
+import FormDialogActions from '@/components/app/FormDialogActions.vue';
 import FormField from '@/components/app/FormField.vue';
 import NativeSelect from '@/components/app/NativeSelect.vue';
 import { Button } from '@/components/ui/button';
@@ -17,7 +18,6 @@ import {
 } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Spinner } from '@/components/ui/spinner';
 import { Textarea } from '@/components/ui/textarea';
 import { useFormat } from '@/composables/useFormat';
 import { useI18n } from '@/composables/useI18n';
@@ -229,7 +229,7 @@ function confirmDelete() {
                         {{ t('All day') }}
                     </Label>
 
-                    <div class="grid grid-cols-2 gap-3">
+                    <div class="grid gap-3">
                         <FormField
                             :label="t('Starts')"
                             for="event-start-date"
@@ -257,7 +257,7 @@ function confirmDelete() {
                         </FormField>
                     </div>
 
-                    <div class="grid grid-cols-2 gap-3">
+                    <div class="grid gap-3">
                         <FormField
                             :label="t('Ends')"
                             for="event-end-date"
@@ -326,32 +326,13 @@ function confirmDelete() {
                         />
                     </FormField>
 
-                    <DialogFooter class="mt-2 gap-2 sm:justify-between">
-                        <Button
-                            v-if="isEditing"
-                            type="button"
-                            variant="ghost"
-                            class="text-destructive hover:text-destructive"
-                            @click="confirmingDelete = true"
-                        >
-                            <Trash2 />
-                            {{ t('Delete') }}
-                        </Button>
-                        <span v-else />
-                        <div class="flex gap-2">
-                            <Button
-                                type="button"
-                                variant="secondary"
-                                @click="open = false"
-                            >
-                                {{ t('Cancel') }}
-                            </Button>
-                            <Button type="submit" :disabled="form.processing">
-                                <Spinner v-if="form.processing" />
-                                {{ isEditing ? t('Save') : t('Add event') }}
-                            </Button>
-                        </div>
-                    </DialogFooter>
+                    <FormDialogActions
+                        :submit-label="isEditing ? t('Save') : t('Add event')"
+                        :processing="form.processing"
+                        :can-delete="isEditing"
+                        @cancel="open = false"
+                        @delete="confirmingDelete = true"
+                    />
                 </form>
             </template>
         </DialogContent>

@@ -4,7 +4,6 @@ import {
     Dialog,
     DialogContent,
     DialogDescription,
-    DialogFooter,
     DialogHeader,
     DialogTitle,
 } from '@/components/ui/dialog';
@@ -40,11 +39,17 @@ const { t } = useI18n();
                     {{ description }}
                 </DialogDescription>
             </DialogHeader>
-            <DialogFooter class="gap-2">
-                <Button variant="secondary" @click="open = false">
+            <div class="grid grid-cols-2 gap-2">
+                <!-- When confirming is the red action, Cancel stays neutral so the two never look alike. -->
+                <Button
+                    :variant="destructive ? 'outline' : 'destructive'"
+                    class="w-full"
+                    @click="open = false"
+                >
                     {{ t('Cancel') }}
                 </Button>
                 <Button
+                    class="w-full"
                     :variant="destructive ? 'destructive' : 'default'"
                     :disabled="processing"
                     data-test="confirm-button"
@@ -53,7 +58,7 @@ const { t } = useI18n();
                     <Spinner v-if="processing" />
                     {{ confirmLabel ?? t('Delete') }}
                 </Button>
-            </DialogFooter>
+            </div>
         </DialogContent>
     </Dialog>
 </template>

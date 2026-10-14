@@ -73,7 +73,7 @@ function submit() {
             <Input id="memory-title" v-model="form.title" maxlength="255" />
         </FormField>
 
-        <div class="grid grid-cols-2 gap-3">
+        <div class="grid gap-3">
             <FormField
                 :label="t('Category')"
                 for="memory-category"

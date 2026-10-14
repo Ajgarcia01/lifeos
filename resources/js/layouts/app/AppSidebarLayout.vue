@@ -4,6 +4,7 @@ import AppShell from '@/components/AppShell.vue';
 import AppSidebar from '@/components/AppSidebar.vue';
 import AppSidebarHeader from '@/components/AppSidebarHeader.vue';
 import BottomNav from '@/components/app/BottomNav.vue';
+import MobileMenu from '@/components/app/MobileMenu.vue';
 import { Toaster } from '@/components/ui/sonner';
 import type { BreadcrumbItem } from '@/types';
 
@@ -24,6 +25,7 @@ withDefaults(defineProps<Props>(), {
             <slot />
         </AppContent>
         <BottomNav />
+        <MobileMenu />
         <Toaster position="top-center" rich-colors close-button />
     </AppShell>
 </template>
