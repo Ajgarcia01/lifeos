@@ -10,12 +10,12 @@ Built with Laravel 13, Inertia 3, Vue 3 + TypeScript and Tailwind CSS 4. The int
 
 All data shown is fictitious.
 
-| Today | Health |
-| --- | --- |
+| Today                                        | Health                                         |
+| -------------------------------------------- | ---------------------------------------------- |
 | ![Today screen](docs/screenshots/today.webp) | ![Health screen](docs/screenshots/health.webp) |
 
-| Calendar | Trips |
-| --- | --- |
+| Calendar                                           | Trips                                        |
+| -------------------------------------------------- | -------------------------------------------- |
 | ![Calendar screen](docs/screenshots/calendar.webp) | ![Trips screen](docs/screenshots/trips.webp) |
 
 <img src="docs/screenshots/today-mobile.webp" alt="Today screen on a phone" width="300">

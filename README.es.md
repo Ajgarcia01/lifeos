@@ -10,29 +10,29 @@ Hecha con Laravel 13, Inertia 3, Vue 3 + TypeScript y Tailwind CSS 4. La interfa
 
 Todos los datos que se ven son ficticios.
 
-| Hoy | Salud |
-| --- | --- |
+| Hoy                                          | Salud                                              |
+| -------------------------------------------- | -------------------------------------------------- |
 | ![Pantalla Hoy](docs/screenshots/today.webp) | ![Pantalla de salud](docs/screenshots/health.webp) |
 
-| Calendario | Viajes |
-| --- | --- |
+| Calendario                                    | Viajes                                 |
+| --------------------------------------------- | -------------------------------------- |
 | ![Calendario](docs/screenshots/calendar.webp) | ![Viajes](docs/screenshots/trips.webp) |
 
 <img src="docs/screenshots/today-mobile.webp" alt="Pantalla Hoy en el móvil" width="300">
 
 ## Módulos
 
-| Módulo | Ruta | Qué hace |
-| --- | --- | --- |
-| Hoy | `/today` | Saludo, eventos del día, tareas pendientes, recordatorios, próximos elementos y resumen de salud |
-| Calendario | `/calendar` | Vista mensual y agenda del día, eventos propios y de Google Calendar (solo lectura) |
-| Tareas | `/tasks` | Tareas con fecha, prioridad y vínculo opcional a un viaje, documento, persona u objetivo |
-| Salud | `/health` | Entrenamientos, resumen semanal, objetivos con progreso y hábitos |
-| Viajes | `/trips` | Viajes con itinerario día a día y tareas del viaje |
-| Vida | `/life` | Personas, cumpleaños y notas |
-| Documentos | `/documents` | DNI, seguros y renovaciones con avisos de caducidad y archivos en almacenamiento privado |
-| Memoria | `/memory` | Notas cortas con etiquetas y búsqueda |
-| Ajustes | `/settings` | Perfil, preferencias, Google Calendar y seguridad |
+| Módulo     | Ruta         | Qué hace                                                                                         |
+| ---------- | ------------ | ------------------------------------------------------------------------------------------------ |
+| Hoy        | `/today`     | Saludo, eventos del día, tareas pendientes, recordatorios, próximos elementos y resumen de salud |
+| Calendario | `/calendar`  | Vista mensual y agenda del día, eventos propios y de Google Calendar (solo lectura)              |
+| Tareas     | `/tasks`     | Tareas con fecha, prioridad y vínculo opcional a un viaje, documento, persona u objetivo         |
+| Salud      | `/health`    | Entrenamientos, resumen semanal, objetivos con progreso y hábitos                                |
+| Viajes     | `/trips`     | Viajes con itinerario día a día y tareas del viaje                                               |
+| Vida       | `/life`      | Personas, cumpleaños y notas                                                                     |
+| Documentos | `/documents` | DNI, seguros y renovaciones con avisos de caducidad y archivos en almacenamiento privado         |
+| Memoria    | `/memory`    | Notas cortas con etiquetas y búsqueda                                                            |
+| Ajustes    | `/settings`  | Perfil, preferencias, Google Calendar y seguridad                                                |
 
 ## Requisitos
 
