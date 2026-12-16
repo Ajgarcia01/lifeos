@@ -40,3 +40,6 @@ yarn-error.log
 /boost.json
 /opencode.json
 /opencode.jsonc
+
+# Local build instructions, not part of the project
+/README-BLUEPRINT.md

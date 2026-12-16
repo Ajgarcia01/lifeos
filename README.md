@@ -4,6 +4,24 @@ A calm, private web app to organise personal life in one place: today's plan, ca
 
 Built with Laravel 13, Inertia 3, Vue 3 + TypeScript and Tailwind CSS 4. The interface is available in English and Spanish.
 
+**[Leer en español](README.es.md)**
+
+## Screenshots
+
+All data shown is fictitious.
+
+| Today | Health |
+| --- | --- |
+| ![Today screen](docs/screenshots/today.webp) | ![Health screen](docs/screenshots/health.webp) |
+
+| Calendar | Trips |
+| --- | --- |
+| ![Calendar screen](docs/screenshots/calendar.webp) | ![Trips screen](docs/screenshots/trips.webp) |
+
+<img src="docs/screenshots/today-mobile.webp" alt="Today screen on a phone" width="300">
+
+## Modules
+
 | Module    | Route        | What it does                                                                                                    |
 | --------- | ------------ | --------------------------------------------------------------------------------------------------------------- |
 | Today     | `/today`     | Greeting, today's events, pending tasks, derived reminders, next items, health snapshot                         |
@@ -26,7 +44,7 @@ Built with Laravel 13, Inertia 3, Vue 3 + TypeScript and Tailwind CSS 4. The int
 ## Local installation
 
 ```bash
-git clone <your-repository-url> life-os
+git clone https://github.com/Ajgarcia01/lifeos.git life-os
 cd life-os
 composer install
 cp .env.example .env
@@ -137,3 +155,7 @@ Life OS only requests read-only access. Tokens are encrypted in the database and
 - `ROADMAP.md`: phases and progress
 - `docs/modules/`: functional specs per module
 - `docs/decisions/architecture.md`: architecture decision records
+
+## License
+
+[MIT](LICENSE) © Jesús García Luque
